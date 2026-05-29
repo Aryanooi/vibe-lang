@@ -1,0 +1,15 @@
+{
+  "name": "vibelang-web-ide",
+  "version": "1.0.0",
+  "description": "Hostel, gaming, and canteen meme programming language online compiler college mini-project.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  },
+  "author": "College Student",
+  "license": "MIT"
+}

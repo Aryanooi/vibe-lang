@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☕ VibeLang Online Web IDE</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Modern Font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Glowing Blobs -->
+  <div class="glow-bg">
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-cyan"></div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="cup-icon">☕</span>
+        <div>
+          <h1>VibeLang <span class="badge">v1.0</span></h1>
+          <p class="subtitle">hostel.canteen.gaming.bunking compiler</p>
+        </div>
+      </div>
+      
+      <div class="utility-controls">
+        <div class="selector-wrapper">
+          <label for="example-selector">📂 Load Squad Code:</label>
+          <select id="example-selector">
+            <option value="custom">✍️ Type Your Own Code...</option>
+            <option value="calculator">🧮 Canteen Calculator</option>
+            <option value="loops">🔄 Energy Grind Loop</option>
+            <option value="functions">👥 Function Squad & Recursion</option>
+            <option value="guessing_game">🎯 Secret Guessing Game</option>
+            <option value="sgpa_calc">🎓 Hostel SGPA & Vibe Evaluator</option>
+          </select>
+        </div>
+
+        <button id="theme-btn" class="icon-btn" title="Toggle Glassmorphism Theme">🌌</button>
+      </div>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <main class="ide-grid">
+      
+      <!-- Left Panel: Editor Area -->
+      <section class="panel glass-card editor-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <h3>editor.vibe</h3>
+          </div>
+          <div class="panel-actions">
+            <button id="save-btn" class="glass-btn btn-sm">💾 Save</button>
+            <button id="download-btn" class="glass-btn btn-sm">📥 Download</button>
+          </div>
+        </div>
+
+        <!-- Scroll-Synced Editor Panel -->
+        <div class="editor-container">
+          <div id="line-numbers" class="line-numbers">1</div>
+          <textarea id="code-editor" class="code-area" spellcheck="false" placeholder="// Flex your vibe code here...
+flex pocketMoney = 200;
+vibe_check 'Chai is life!', pocketMoney;"></textarea>
+        </div>
+      </section>
+
+      <!-- Right Panel: Consoles -->
+      <section class="console-column">
+        
+        <!-- Input Panel -->
+        <div class="panel glass-card input-panel">
+          <div class="panel-header">
+            <h3>📥 Custom Inputs (one per line)</h3>
+          </div>
+          <textarea id="custom-inputs" class="input-area" placeholder="Provide sequential inputs here...&#10;e.g.&#10;15&#10;45&#10;37" spellcheck="false"></textarea>
+        </div>
+
+        <!-- Terminal Output Panel -->
+        <div class="panel glass-card output-panel">
+          <div class="panel-header">
+            <h3>💻 Standard Output Terminal</h3>
+            <div class="panel-actions">
+              <button id="clear-btn" class="glass-btn btn-sm">🧹 Clear</button>
+              <button id="run-btn" class="run-btn glow-btn">⚡ Run Vibe</button>
+            </div>
+          </div>
+          <div id="output-terminal" class="terminal-area">
+            <div class="terminal-placeholder">Click 'Run Vibe' to execute your squad's code...</div>
+          </div>
+        </div>
+
+        <!-- Warning / Error Console -->
+        <div class="panel glass-card error-panel-card">
+          <div class="panel-header">
+            <h3>🚨 Sarcastic Error Console</h3>
+          </div>
+          <div id="error-console" class="error-area">
+            <div class="error-placeholder">No kaand detected yet. Code vibes are chill! 🍃</div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer Controls -->
+    <footer class="app-footer glass-card">
+      <div class="status-metric">
+        <span>Vibe Status:</span>
+        <span id="vibe-status" class="status-indicator chill">CHILL 🟢</span>
+      </div>
+      <div class="timing-metric">
+        <span>Speed Level:</span>
+        <span id="exec-time">0.00 ms</span>
+      </div>
+
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

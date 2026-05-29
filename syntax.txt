@@ -1,0 +1,176 @@
+========================================================================
+ ☕ VIBELANG COMPLETE SYNTAX SPECIFICATION & CHEATSHEET
+========================================================================
+This plain-text file outlines all keyword bindings, grammar structures,
+operators, and sample code snippets for VibeLang (our custom hostel, 
+canteen, and gaming-themed interpreted language).
+
+You can print this file or open it in Notepad during your lab viva!
+
+------------------------------------------------------------------------
+🔠 1. KEYWORDS & VALUES GLOSSARY
+------------------------------------------------------------------------
+- flex          : Declare/Assign a variable (Equivalent to 'let' / 'var')
+- vibe_check    : Print output to terminal (Equivalent to 'console.log()')
+- gimme_deets   : Sequential user input reader (Equivalent to 'prompt()')
+- leak_hua      : Starts a conditional block (Equivalent to 'if')
+- fir_bhi       : Alternative conditional block (Equivalent to 'else if')
+- no_cap        : Fallback conditional block (Equivalent to 'else')
+- grind_mode    : Starts a loop block (Equivalent to 'while')
+- rage_quit     : Instantly break out of a loop (Equivalent to 'break')
+- respawn       : Jump to next loop iteration (Equivalent to 'continue')
+- squad_up      : Declares a reusable function (Equivalent to 'function')
+- drop_it       : Return a value from a function (Equivalent to 'return')
+
+- w             : Boolean literal representing TRUE
+- l             : Boolean literal representing FALSE
+- ghosted       : Null/None literal representing empty/null value
+
+------------------------------------------------------------------------
+🧱 2. STATEMENT GRAMMAR & SYNTAX RULES
+------------------------------------------------------------------------
+A. General Conventions:
+   - Simple statements must end with a SEMICOLON (;).
+   - Blocks of statements must be enclosed in CURLY BRACES { ... }. Semicolons
+     are NOT required after closing braces.
+   - Single-line comments start with '//' or '#' and are ignored by the compiler.
+
+B. Variable Declarations:
+   Syntax:  flex <variable_name> = <expression>;
+   Example: flex pocketMoney = 200;
+            flex chaiPrice = 15.5;
+
+C. Variable Updates:
+   Syntax:  <variable_name> = <expression>;
+   Example: pocketMoney = pocketMoney - chaiPrice;
+
+D. Print Outputs:
+   Syntax:  vibe_check <expr1>, <expr2>, ...;
+   Example: vibe_check "Remaining pockets:", pocketMoney, "Rs.";
+
+E. User Inputs:
+   Syntax:  flex <var> = gimme_deets("<optional prompt>");
+   Example: flex name = gimme_deets("Tera name bol: ");
+   *Note: gimme_deets automatically parses numeric values to float/int!
+
+F. Conditionals (If/Else-If/Else):
+   Syntax:
+            leak_hua (<condition>) {
+                // runs if condition is true
+            } fir_bhi (<other_condition>) {
+                // runs if other_condition is true
+            } no_cap {
+                // runs if all above conditions are false
+            }
+   Example:
+            leak_hua (pocketMoney >= 200) {
+                vibe_check "Full power party!";
+            } fir_bhi (pocketMoney >= 50) {
+                vibe_check "Settle on Maggi.";
+            } no_cap {
+                vibe_check "Zero vibes. Bunk class.";
+            }
+
+G. Loops (While):
+   Syntax:
+            grind_mode (<condition>) {
+                // repeats as long as condition is true
+            }
+   Example:
+            flex counter = 5;
+            grind_mode (counter > 0) {
+                vibe_check "Count down:", counter;
+                counter = counter - 1;
+            }
+
+H. Loop Controls (Break & Continue):
+   - rage_quit;  : Quits loop instantly.
+   - respawn;    : Skips printing/actions below, jumps directly to loop condition test.
+
+I. Functions (Squad Declarations):
+   Syntax:
+            squad_up <func_name>(<param1>, <param2>) {
+                // execution body
+                drop_it <return_expression>;
+            }
+   Example:
+            squad_up calculateSum(a, b) {
+                flex total = a + b;
+                drop_it total;
+            }
+            flex result = calculateSum(10, 20);
+
+------------------------------------------------------------------------
+⚡ 3. OPERATORS & MATH PRECEDENCE
+------------------------------------------------------------------------
+- Mathematical operators support standard operations:
+  + (Addition / Concatenation), - (Subtraction), * (Multiplication), 
+  / (Division), % (Remainder/Modulo)
+- Binary Comparators evaluate to w (true) or l (false):
+  == (Equality), != (Inequality), < (Less than), > (Greater than), 
+  <= (Less than or equal), >= (Greater than or equal)
+- Logical operators connect expressions:
+  && (AND), || (OR), ! (NOT)
+
+- Precedence hierarchy (Highest to Lowest):
+  Grouping Parentheses: ( )
+  Logical Not / Negative: ! , -
+  Multiplication, Division, Modulo: * , / , %
+  Addition, Subtraction: + , -
+  Relational Comparison: < , <= , > , >=
+  Equality checks: == , !=
+  Logical Connections: && , ||
+
+------------------------------------------------------------------------
+📂 4. READY-TO-RUN CODE TEMPLATES
+------------------------------------------------------------------------
+
+Template 1: Simple Hello World and Variables
+============================================
+flex myName = "Alpha Hosteler";
+flex chaiPrice = 15;
+flex maggiPrice = 25;
+flex bill = chaiPrice + maggiPrice;
+vibe_check "Yo! Canteen receipt for", myName;
+vibe_check "Total to pay: Rs.", bill;
+
+Template 2: Loop with Break (Rage Quit)
+=======================================
+flex count = 10;
+grind_mode (count > 0) {
+  leak_hua (count == 5) {
+    vibe_check "Vibe check hit 5! RAGE QUITTING...";
+    rage_quit;
+  }
+  vibe_check "Grind loop iteration:", count;
+  count = count - 1;
+}
+
+Template 3: Basic Calculator
+============================
+flex op = "+";
+flex x = 50;
+flex y = 20;
+leak_hua (op == "+") { vibe_check "Add result:", x + y; }
+fir_bhi (op == "-") { vibe_check "Sub result:", x - y; }
+no_cap { vibe_check "Unrecognized Operator!"; }
+
+Template 4: Simple Function Squad
+=================================
+squad_up canteenDiscount(price) {
+  flex ratio = 10 / 100;
+  flex savings = price * ratio;
+  drop_it price - savings;
+}
+flex bill = canteenDiscount(150);
+vibe_check "Discounted bill (10% off): Rs.", bill;
+
+Template 5: SGPA Evaluator
+===========================
+flex coding = 90;
+flex attendance = 40;
+flex academic = (coding * 0.6) + (attendance * 0.4);
+vibe_check "Academic Point:", academic;
+leak_hua (academic >= 75) { vibe_check "ALPHA STATUS: Legend! (W)"; }
+no_cap { vibe_check "DETENTION RISK (L)"; }
+========================================================================

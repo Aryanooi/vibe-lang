@@ -1,0 +1,41 @@
+// ==============================================
+// VIBELANG WEB CALCULATOR
+// Run with custom inputs provided:
+// Line 1: Operator (+, -, *, /)
+// Line 2: First Number
+// Line 3: Second Number
+// ==============================================
+
+vibe_check "=== 🧮 HOSTEL CANTEEN CALCULATOR ===";
+
+flex op = gimme_deets("Enter operator (+, -, *, /): ");
+flex num1 = gimme_deets("Enter first number: ");
+flex num2 = gimme_deets("Enter second number: ");
+
+vibe_check "Input values -> num1 =", num1, ", num2 =", num2, ", operator =", op;
+vibe_check "---------------------------------------";
+
+leak_hua (op == "+") {
+  flex result = num1 + num2;
+  vibe_check "➕ Add Result (W) ->", result;
+}
+fir_bhi (op == "-") {
+  flex result = num1 - num2;
+  vibe_check "➖ Sub Result (W) ->", result;
+}
+fir_bhi (op == "*") {
+  flex result = num1 * num2;
+  vibe_check "✖️ Mul Result (W) ->", result;
+}
+fir_bhi (op == "/") {
+  leak_hua (num2 == 0) {
+    vibe_check "❌ Bruh! Zero division error! That's illegal.";
+  }
+  no_cap {
+    flex result = num1 / num2;
+    vibe_check "➗ Div Result (W) ->", result;
+  }
+}
+no_cap {
+  vibe_check "⛔ Operator vibe mismatched! Select from +, -, *, /";
+}

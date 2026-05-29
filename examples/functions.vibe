@@ -1,0 +1,45 @@
+// ==============================================
+// VIBELANG SQUAD SHOWCASE
+// Functions, return parameters, scopes, and recursion!
+// ==============================================
+
+vibe_check "=== 👥 SQUAD (FUNCTIONS) INITIALIZED ===";
+vibe_check "";
+
+// 1. Simple greetings squad
+squad_up welcomeSquad(name) {
+  vibe_check "Yo! Welcome back to the hostel,", name, "!";
+  drop_it "Vibe Check: Passed (W)";
+}
+
+// 2. Billing squad with percentage discount
+squad_up getDiscountPrice(price, discountPercent) {
+  flex ratio = discountPercent / 100;
+  flex savings = price * ratio;
+  flex finalPrice = price - savings;
+  drop_it finalPrice;
+}
+
+// 3. Recursive squad: Factorial Calculator
+squad_up factorialSquad(n) {
+  leak_hua (n <= 1) {
+    drop_it 1;
+  }
+  drop_it n * factorialSquad(n - 1);
+}
+
+// Run Greetings
+flex res = welcomeSquad("Teammate");
+vibe_check "Welcome status:", res;
+vibe_check "---------------------------------------";
+
+// Run Canteen Discount
+flex originalPrice = 200;
+flex finalBill = getDiscountPrice(originalPrice, 15);
+vibe_check "Chai & Samosa original cost: Rs.", originalPrice;
+vibe_check "Discounted cost (15% off): Rs.", finalBill;
+vibe_check "---------------------------------------";
+
+// Run Recursion
+flex recursionResult = factorialSquad(6);
+vibe_check "Factorial of 6 (recursive squad) ->", recursionResult;

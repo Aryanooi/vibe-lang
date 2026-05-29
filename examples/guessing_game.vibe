@@ -1,0 +1,45 @@
+// ==============================================
+// VIBELANG INTERACTIVE GUESSING GAME
+// Run with custom inputs provided (one per line):
+// Line 1: 15
+// Line 2: 45
+// Line 3: 37
+// ==============================================
+
+vibe_check "=== 🎯 HOSTEL ROOM GUESSING GAME ===";
+vibe_check "Can you guess the secret number (1 to 50)?";
+vibe_check "Provide guesses in the Custom Input panel (one per line)!";
+vibe_check "---------------------------------------";
+
+flex secret = 37;
+flex solved = l;
+flex attempts = 0;
+
+grind_mode (!solved) {
+  flex guess = gimme_deets("Your guess: ");
+  
+  // Guard check: If inputs run dry, exit loop to prevent infinite runs!
+  leak_hua (guess == "") {
+    vibe_check "⛔ Out of guesses in custom input buffer. Game paused.";
+    solved = w;
+  }
+  no_cap {
+    attempts = attempts + 1;
+    vibe_check "Attempt", attempts, "-> Guess:", guess;
+
+    leak_hua (guess == secret) {
+      vibe_check "🏆 GG! Pure W! You guessed the room code:", secret;
+      vibe_check "Total attempts taken:", attempts;
+      solved = w;
+    }
+    fir_bhi (guess > secret) {
+      vibe_check "📈 Too High! Guess lower.";
+    }
+    no_cap {
+      vibe_check "📉 Too Low! Guess higher.";
+    }
+  }
+}
+
+vibe_check "---------------------------------------";
+vibe_check "Vibe session complete.";

@@ -1,0 +1,30 @@
+// ==============================================
+// VIBELANG HOSTEL GPA & VIBE EVALUATOR
+// Run with custom inputs provided:
+// Line 1: Coding Assignment score (0-100)
+// Line 2: Bunking/Attendance score (0-100)
+// Line 3: Canteen Debt (Rs.)
+// ==============================================
+
+vibe_check "=== 🎓 HOSTEL GPA & VIBE EVALUATOR ===";
+
+flex coding = gimme_deets("Coding Score (0-100): ");
+flex attendance = gimme_deets("Attendance Score (0-100): ");
+flex debt = gimme_deets("Canteen Debt (Rs.): ");
+
+vibe_check "Assessments -> Coding:", coding, "| Attendance:", attendance, "| Debt: Rs.", debt;
+vibe_check "---------------------------------------";
+
+// Calculate academic index
+flex academicIndex = (coding * 0.6) + (attendance * 0.4);
+vibe_check "Computed Academic Grade Point:", academicIndex;
+
+leak_hua (academicIndex >= 85 && debt <= 200) {
+  vibe_check "🏆 Vibe Status: ALPHA HOSTELER! High marks, zero debt. Truly legendary.";
+}
+fir_bhi (academicIndex >= 50 && debt <= 1000) {
+  vibe_check "⚖️ Vibe Status: SURVIVOR. Standard hostel balanced state. Keep grinding!";
+}
+no_cap {
+  vibe_check "🚨 Vibe Status: DETENTION RISK! Bunking overloaded or huge canteen debt. Help needed!";
+}

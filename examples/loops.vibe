@@ -1,0 +1,31 @@
+// ==============================================
+// VIBELANG LOOP SHOWCASE
+// Grind mode, rage_quit, and respawn!
+// ==============================================
+
+vibe_check "=== 🔄 ENTERING GRIND MODE ===";
+
+flex energy = 10;
+vibe_check "Starting Energy Level:", energy;
+
+grind_mode (energy > 0) {
+  // Shortcut bypass
+  leak_hua (energy == 8) {
+    vibe_check "⚡ Level 8: Quick canteen chai detour. RESPAWNING...";
+    energy = energy - 1;
+    respawn; // skips printing energy below, restarts loop condition
+  }
+  
+  vibe_check "💻 Coding hostel assignment... Energy remaining:", energy;
+  
+  // Power nap break
+  leak_hua (energy == 3) {
+    vibe_check "😴 Energy hit 3. Too sleepy, RAGE QUITTING the grind!";
+    rage_quit; // exits loop forcefully
+  }
+  
+  energy = energy - 1;
+}
+
+vibe_check "---------------------------------------";
+vibe_check "🏁 Grind over! Sleep Mode Activated. Final energy:", energy;
